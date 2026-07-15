@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Export · Budget Tracker</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header-inner">
+    <div class="brand"><span class="brand-dot"></span>Budget Tracker</div>
+    <nav class="app-nav">
+      <a href="index.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="categories.html">Categories</a>
+      <a href="export.html" class="active">Export</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Export</h1>
+  <p class="page-sub">Download your transaction data as a CSV file.</p>
+
+  <div class="card" style="margin-bottom:20px;">
+    <h2>Export options</h2>
+    <div class="filter-bar" style="margin-bottom:16px;">
+      <div class="field">
+        <label for="export-month">Month</label>
+        <select id="export-month"></select>
+      </div>
+      <div class="field">
+        <label for="export-type">Type</label>
+        <select id="export-type">
+          <option value="all">All</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+      </div>
+      <div class="field" style="align-self:end;">
+        <button type="button" id="export-btn" class="btn-primary">Download CSV</button>
+      </div>
+    </div>
+    <div class="error-msg" id="export-error"></div>
+  </div>
+
+  <div class="card">
+    <h2>Preview (<span id="preview-count">0</span> records)</h2>
+    <div id="export-preview"></div>
+  </div>
+</main>
+
+<script src="js/store.js"></script>
+<script src="js/export.js"></script>
+</body>
+</html>

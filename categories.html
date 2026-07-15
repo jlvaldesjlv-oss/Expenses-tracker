@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Categories · Budget Tracker</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header-inner">
+    <div class="brand"><span class="brand-dot"></span>Budget Tracker</div>
+    <nav class="app-nav">
+      <a href="index.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="categories.html" class="active">Categories</a>
+      <a href="export.html">Export</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Categories</h1>
+  <p class="page-sub">Create custom categories for your income and expenses. They'll show up in transaction forms and dashboard charts right away.</p>
+
+  <div class="card" style="margin-bottom:20px;">
+    <h2>Add Category</h2>
+    <form id="cat-form" class="form-grid">
+      <div class="field">
+        <label for="cat-name">Name</label>
+        <input type="text" id="cat-name" placeholder="e.g. Subscriptions" required>
+      </div>
+      <div class="field">
+        <label for="cat-type">Type</label>
+        <select id="cat-type">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cat-color">Color</label>
+        <input type="color" id="cat-color" value="#2a78d6" style="padding:2px; height:38px;">
+      </div>
+      <div class="field">
+        <button type="submit" class="btn-primary" style="width:100%;">Add Category</button>
+      </div>
+    </form>
+    <div class="error-msg" id="cat-error"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <h2>Expense Categories</h2>
+    <div class="cat-list" id="expense-cat-list"></div>
+  </div>
+
+  <div class="card">
+    <h2>Income Categories</h2>
+    <div class="cat-list" id="income-cat-list"></div>
+  </div>
+</main>
+
+<script src="js/store.js"></script>
+<script src="js/categories.js"></script>
+</body>
+</html>

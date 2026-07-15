@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transactions · Budget Tracker</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header-inner">
+    <div class="brand"><span class="brand-dot"></span>Budget Tracker</div>
+    <nav class="app-nav">
+      <a href="index.html">Dashboard</a>
+      <a href="transactions.html" class="active">Transactions</a>
+      <a href="categories.html">Categories</a>
+      <a href="export.html">Export</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Transactions</h1>
+  <p class="page-sub">Log income and expenses, and keep your balance up to date.</p>
+
+  <div class="grid stat-row">
+    <div class="card stat-tile">
+      <div class="label">Balance</div>
+      <div class="value" id="stat-balance">$0.00</div>
+    </div>
+    <div class="card stat-tile">
+      <div class="label">Total Income</div>
+      <div class="value good" id="stat-income">$0.00</div>
+    </div>
+    <div class="card stat-tile">
+      <div class="label">Total Expenses</div>
+      <div class="value critical" id="stat-expense">$0.00</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <h2 id="form-title">Add Transaction</h2>
+    <form id="tx-form" class="form-grid">
+      <input type="hidden" id="tx-id">
+      <div class="field">
+        <label for="tx-type">Type</label>
+        <select id="tx-type" required>
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="tx-amount">Amount</label>
+        <input type="number" id="tx-amount" min="0.01" step="0.01" placeholder="0.00" required>
+      </div>
+      <div class="field">
+        <label for="tx-category">Category</label>
+        <select id="tx-category" required></select>
+      </div>
+      <div class="field">
+        <label for="tx-date">Date</label>
+        <input type="date" id="tx-date" required>
+      </div>
+      <div class="field">
+        <label for="tx-note">Note (optional)</label>
+        <input type="text" id="tx-note" placeholder="e.g. Groceries">
+      </div>
+      <div class="field" style="display:flex; gap:10px;">
+        <button type="submit" class="btn-primary" id="tx-submit" style="flex:1;">Add Transaction</button>
+        <button type="button" class="btn-secondary hidden" id="tx-cancel">Cancel</button>
+      </div>
+    </form>
+    <div class="error-msg" id="tx-error"></div>
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <h2 style="margin-bottom:0">All Transactions</h2>
+      <div class="filter-bar">
+        <div class="field">
+          <label for="filter-month">Month</label>
+          <select id="filter-month"></select>
+        </div>
+        <div class="field">
+          <label for="filter-type">Type</label>
+          <select id="filter-type">
+            <option value="all">All</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div id="tx-list"></div>
+  </div>
+</main>
+
+<script src="js/store.js"></script>
+<script src="js/transactions.js"></script>
+</body>
+</html>
